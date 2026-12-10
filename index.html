@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>企业差旅行程助手 · 企业智能体演示</title>
+<link rel="stylesheet" href="styles.css">
+<style>:root{--accent:#0ea5e9;--accent-dark:#0ea5e9;--accent-soft:#0ea5e918}</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">✈️</div>
+    <div><h1>企业差旅行程助手<span class="beta">演示 Demo</span></h1>
+      <p>机票酒店会议串成一条线，变更也能一键重排</p></div>
+  </div>
+  <div class="badges"><span class="badge">旅游出行</span>
+    <span class="badge alt">智能体构建</span>
+    <span class="badge">前端交互演示 · 数据为模拟样例</span></div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-view="dashboard">📊 工作台</button>
+  <button class="tab" data-view="chat">💬 智能对话</button>
+  <button class="tab" data-view="workflow">🔄 任务流</button>
+  <button class="tab" data-view="knowledge">📚 知识库</button>
+  <button class="tab" data-view="audit">📜 审计日志</button>
+</nav>
+
+<main>
+<section class="view active" id="view-dashboard">
+  <h2 class="sec-title">核心指标</h2>
+  <div class="kpis">
+      <div class="kpi"><div class="kpi-label">本月差旅</div>
+        <div class="kpi-value">286 人次</div><div class="kpi-change">+18</div></div>
+      <div class="kpi"><div class="kpi-label">行程规划</div>
+        <div class="kpi-value">4 min/次</div><div class="kpi-change">原 1.5 h</div></div>
+      <div class="kpi"><div class="kpi-label">政策合规</div>
+        <div class="kpi-value">100%</div><div class="kpi-change">超标自动拦截</div></div>
+      <div class="kpi"><div class="kpi-label">节省费用</div>
+        <div class="kpi-value">28.6 万</div><div class="kpi-change">↓ 12%</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card"><h3>业务数据概览 <span class="pill">实时模拟</span></h3>
+      <table><thead><tr><th>差旅人</th><th>目的地</th><th>预算</th><th>状态</th></tr></thead><tbody>
+        <tr><td>张某某</td><td>上海</td><td>¥1,462</td><td>待确认</td></tr>
+        <tr><td>李某某</td><td>北京</td><td>¥3,286</td><td>已出票</td></tr>
+        <tr><td>王某某</td><td>深圳</td><td>¥2,840</td><td>审批中</td></tr>
+        <tr><td>陈某某</td><td>杭州</td><td>¥680</td><td>已完成</td></tr>
+        <tr><td>刘某某</td><td>上海</td><td>¥1,280</td><td>改签中</td></tr>
+      </tbody></table></div>
+    <div>
+      <div class="card"><h3>Agent 能力</h3><div class="cap-list">
+        <span class="cap">多方案比选</span>
+        <span class="cap">政策校验</span>
+        <span class="cap">变更重排</span>
+      </div><h3>快捷操作</h3><div class="quick">
+        <button data-quick="立即生成今日分析报告">立即生成今日分析报告 →</button>
+        <button data-quick="查看全部异常与待办">查看全部异常与待办 →</button>
+        <button data-quick="导出可溯源结果清单">导出可溯源结果清单 →</button>
+        <button data-quick="切换为自动执行模式">切换为自动执行模式 →</button>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-chat">
+  <h2 class="sec-title">智能对话 · 点击问题查看带引用的回答</h2>
+  <div class="chat-layout">
+    <div class="qa-list"><h3>试试这些问题</h3><div id="qlist"></div></div>
+    <div class="chat-box">
+      <div class="chat-head"><span class="status-dot"></span>
+        企业差旅行程助手 <span class="pill">在线 · 引用可溯源</span></div>
+      <div class="chat-body" id="chatbody">
+        <div class="empty">👈 点击左侧问题，查看 Agent 如何结合知识库作答</div>
+      </div>
+      <div class="chat-foot"><span>演示环境：回答来自预置业务样例，非真实模型调用</span>
+        <span id="chatcount">0 轮对话</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-workflow">
+  <h2 class="sec-title">任务执行流 · 点击环节展开详情</h2>
+  <div class="card"><div class="flow" id="flow"></div></div>
+</section>
+
+<section class="view" id="view-knowledge">
+  <h2 class="sec-title">企业知识空间 · 按部门与岗位隔离</h2>
+  <div class="card">
+    <input class="search" id="docsearch" placeholder="搜索文档名称，例如：手册 / 规范 / 2026">
+    <div class="doc-grid" id="docgrid">
+        <div class="doc" data-name="差旅政策 2026.pdf"><div class="doc-icon">📄</div>
+          <div class="doc-name">差旅政策 2026.pdf</div>
+          <div class="doc-meta"><span>186 片段</span><span>2026-01-01</span></div></div>
+        <div class="doc" data-name="协议酒店与交通协议价.xlsx"><div class="doc-icon">📄</div>
+          <div class="doc-name">协议酒店与交通协议价.xlsx</div>
+          <div class="doc-meta"><span>486 片段</span><span>2026-11-20</span></div></div>
+        <div class="doc" data-name="差旅应急预案.docx"><div class="doc-icon">📄</div>
+          <div class="doc-name">差旅应急预案.docx</div>
+          <div class="doc-meta"><span>86 片段</span><span>2026-09-15</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-audit">
+  <h2 class="sec-title">操作审计 · 全链路可追溯</h2>
+  <div class="card"><ul class="audit" id="auditlist"></ul></div>
+</section>
+</main>
+
+<footer>企业差旅行程助手 · 企业智能体前端交互演示 · 纯静态实现，无后端依赖</footer>
+<div class="toast" id="toast"></div>
+<script>
+const PROJECT = {
+  "name": "企业差旅行程助手",
+  "chats": [
+    [
+      "帮我安排下周去上海的出差",
+      "已生成：周一 08:30 高铁 G7212（苏州北→上海虹桥，¥39.5），10:00 客户会议（浦东），住宿上海浦东某酒店（¥680/晚，符合标准 ¥800），周二 14:00 返程。合计 ¥1,462（交通 ¥318 + 住宿 ¥1,360 + 市内 ¥84）。待确认后出票。",
+      "差旅政策 · 车票/酒店接口 · 会议日程"
+    ],
+    [
+      "酒店超标了怎么办？",
+      "推荐酒店 ¥980/晚，超出标准 ¥180。3 个方案：① 换至协议酒店 ¥680/晚（步行 12 分钟到会场）；② 申请超标特批（需主管审批，理由：会场附近无合规酒店）；③ 缩短 1 晚住宿（改当天往返，节省 ¥980 但增加通勤 4 小时）。建议①。",
+      "差旅政策 · 协议酒店库 · 审批流程"
+    ],
+    [
+      "航班取消了怎么改？",
+      "原航班 MU5821 取消。已生成 3 个备选：① CA1832 14:20 起飞（¥860，到达 16:40，需调整 15:00 会议至 17:30）；② 高铁 G7298 13:05（¥553，到达 15:20，可赶上会议）；③ 明日同一航班（多住 1 晚 ¥680）。建议②，已生成改签方案与会议改期邮件草稿。",
+      "航司接口 · 会议安排 · 改签规则"
+    ]
+  ],
+  "steps": [
+    [
+      "需求采集",
+      "完成",
+      "时间/地点/预算/会议"
+    ],
+    [
+      "交通匹配",
+      "完成",
+      "高铁/航班多方案比选"
+    ],
+    [
+      "住宿校验",
+      "完成",
+      "标准/协议酒店/位置"
+    ],
+    [
+      "行程编排",
+      "完成",
+      "含会议与市内交通"
+    ],
+    [
+      "出票确认",
+      "待确认",
+      "员工确认后出票"
+    ]
+  ],
+  "features": [
+    "多方案比选",
+    "政策校验",
+    "变更重排"
+  ],
+  "domain": "旅游出行"
+};
+
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+/* 视图切换 */
+$$('.tab').forEach(t => t.addEventListener('click', () => {
+  $$('.tab').forEach(x => x.classList.remove('active'));
+  $$('.view').forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  $('#view-' + t.dataset.view).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}));
+
+/* 问题列表与对话 */
+let rounds = 0;
+PROJECT.chats.forEach((c, i) => {
+  const b = document.createElement('button');
+  b.className = 'qbtn'; b.textContent = c[0]; b.dataset.i = i;
+  b.onclick = () => ask(i, b);
+  $('#qlist').appendChild(b);
+});
+
+function ask(i, btn) {
+  $$('.qbtn').forEach(x => x.classList.remove('active'));
+  btn.classList.add('active');
+  const box = $('#chatbody');
+  if (box.querySelector('.empty')) box.innerHTML = '';
+  const [q, a, src] = PROJECT.chats[i];
+  box.insertAdjacentHTML('beforeend',
+    `<div class="msg user"><div class="avatar">我</div><div class="bubble">${q}</div></div>`);
+  const wrap = document.createElement('div');
+  wrap.className = 'msg';
+  wrap.innerHTML = `<div class="avatar">🤖</div><div class="bubble"><span class="ans"></span>
+    <span class="source">📎 引用来源：${src}</span></div>`;
+  box.appendChild(wrap);
+  box.scrollTop = box.scrollHeight;
+  const target = wrap.querySelector('.ans');
+  let n = 0;
+  const timer = setInterval(() => {
+    n += 3; target.textContent = a.slice(0, n);
+    box.scrollTop = box.scrollHeight;
+    if (n >= a.length) clearInterval(timer);
+  }, 12);
+  rounds++;
+  $('#chatcount').textContent = rounds + ' 轮对话';
+}
+
+/* 任务流 */
+PROJECT.steps.forEach((s, i) => {
+  const cls = s[1] === '完成' ? 'done' : (s[1].includes('待') ? 'pending' : '');
+  const el = document.createElement('div');
+  el.className = 'step ' + cls;
+  el.innerHTML = `<div class="step-dot">${cls === 'done' ? '✓' : (i+1)}</div>
+    <div class="step-body"><div class="step-name"><span>${s[0]}</span>
+      <span class="pill ${cls === 'done' ? 'ok' : (cls === 'pending' ? 'warn' : '')}">${s[1]}</span></div>
+      <div class="step-detail">${s[2]}</div></div>`;
+  el.onclick = () => el.classList.toggle('open');
+  $('#flow').appendChild(el);
+});
+
+/* 知识库搜索 */
+$('#docsearch').oninput = e => {
+  const k = e.target.value.trim().toLowerCase();
+  $$('.doc').forEach(d => d.style.display =
+    d.dataset.name.toLowerCase().includes(k) ? '' : 'none');
+};
+
+/* 快捷操作 / Toast */
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove('show'), 2600);
+}
+$$('.quick button').forEach(b => b.onclick = () => toast('✅ ' + b.dataset.quick + '：演示环境已模拟执行'));
+
+/* 审计日志 */
+const auditEvents = [
+  ['14:02:18', '任务触发', PROJECT.name + ' 收到处理请求'],
+  ['14:02:19', '权限校验', '已验证部门与岗位可见范围'],
+  ['14:02:21', '知识检索', '命中企业知识空间 ' + PROJECT.docs.length + ' 份文档'],
+  ['14:02:24', '规则执行', '业务规则与约束校验完成'],
+  ['14:02:26', '人工门禁', '高风险动作进入待确认队列'],
+  ['14:02:27', '结果留痕', '输入输出写入审计日志（模拟）'],
+];
+auditEvents.forEach(e => {
+  $('#auditlist').insertAdjacentHTML('beforeend',
+    `<li><time>${e[0]}</time><span class="tag">${e[1]}</span><span>${e[2]}</span></li>`);
+});
+</script>
+</body>
+</html>
